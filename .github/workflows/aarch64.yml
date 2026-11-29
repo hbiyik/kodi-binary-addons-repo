@@ -35,8 +35,8 @@ jobs:
     with:
       release_suffix: "-gl-aarch64"
       repo_roots: |
-        https://kodi-binary-addons-repo.boogiepop.workers.dev/Omega-gl-aarch64:21.0.0:21.99.99
-        https://kodi-binary-addons-repo.boogiepop.workers.dev/Piers-gl-aarch64:22.0.0:22.99.99
+        https://kodi-binary-addons-repo.boogiepop.workers.dev/Omega-gl-aarch64:21.0.0:21.90.699
+        https://kodi-binary-addons-repo.boogiepop.workers.dev/Piers-gl-aarch64:21.90.700:22.99.99
 
   generate-repo-gles-aarch64:
     needs: addons
@@ -44,5 +44,5 @@ jobs:
     with:
       release_suffix: "-gles-aarch64"
       repo_roots: |
-        https://kodi-binary-addons-repo.boogiepop.workers.dev/Omega-gles-aarch64:21.0.0:21.99.99
-        https://kodi-binary-addons-repo.boogiepop.workers.dev/Piers-gles-aarch64:22.0.0:22.99.99
+        https://kodi-binary-addons-repo.boogiepop.workers.dev/Omega-gles-aarch64:21.0.0:21.90.699
+        https://kodi-binary-addons-repo.boogiepop.workers.dev/Piers-gles-aarch64:21.90.700:22.99.99
