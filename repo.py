@@ -106,6 +106,32 @@ def rewrite_addons_xml_datadir(repodir, root_url):
     logger.info("Updated <datadir> in %s -> %s", addons_xml_path, datadir_text)
 
 
+def update_addons_xml(repodir, repo_addon_el):
+    """Merge repo_addon_el into repodir/addons.xml and regenerate addons.xml.md5."""
+    addons_xml_path = os.path.join(repodir, "addons.xml")
+    if os.path.isfile(addons_xml_path):
+        addons_root = ET.parse(addons_xml_path).getroot()
+    else:
+        addons_root = ET.Element("addons")
+
+    repo_id = repo_addon_el.attrib["id"]
+    for existing in list(addons_root.findall("addon")):
+        if existing.attrib.get("id") == repo_id:
+            addons_root.remove(existing)
+    addons_root.append(repo_addon_el)
+
+    if hasattr(ET, "indent"):
+        ET.indent(addons_root, space="  ")
+
+    xml_bytes = ET.tostring(addons_root, encoding="utf-8", xml_declaration=True)
+    with open(addons_xml_path, "wb") as fp:
+        fp.write(xml_bytes)
+
+    addons_md5_path = os.path.join(repodir, "addons.xml.md5")
+    with open(addons_md5_path, "w", encoding="utf-8") as fp:
+        fp.write(hashlib.md5(xml_bytes).hexdigest())
+
+
 def generate_repo_addon(
     repodir,
     repo_id,
@@ -182,6 +208,7 @@ def generate_repo_addon(
         )
         dest_zip = os.path.join(repodir, os.path.basename(archive_path))
         shutil.copy2(archive_path, dest_zip)
+        update_addons_xml(repodir, addon_el)
 
     logger.info("Generated %s with %d <dir> entries", dest_zip, len(dir_specs))
     return dest_zip
@@ -209,9 +236,9 @@ def parse_args(argv):
     )
     parser.add_argument(
         "--version",
-        default="0.0.1",
+        default="0.0.2",
         dest="repo_version",
-        help="Repository add-on version (default: 0.0.1)",
+        help="Repository add-on version (default: 0.0.2)",
     )
     parser.add_argument(
         "--root",

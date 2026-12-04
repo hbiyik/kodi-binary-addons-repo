@@ -108,14 +108,21 @@ def loadconfig(path):
 
 
 def parseaddonversion(fname):
-    """Parse '<kodirev>.<addonrev>.<kodihash>.<addonhash>[.zip]' into a tuple."""
+    """Parse '<kodirev>.<addonrev>.<kodihash>.<addonhash>[.zip]' or 'X.Y.Z' into a comparable tuple."""
     if fname.endswith(".zip"):
         fname = fname[:-4]
-    vers = fname.split(".")
-    if len(vers) < 4:
+    if not fname:
         raise ValueError(f"Unexpected addon version format: {fname!r}")
-    kodirev, addonrev, kodihash, addonhash = vers[-4:]
-    return (int(kodirev), int(addonrev), kodihash, addonhash)
+    vers = fname.split(".")
+    if len(vers) == 4:
+        kodirev, addonrev, kodihash, addonhash = vers
+        return (int(kodirev), int(addonrev), kodihash, addonhash)
+    parts = []
+    for part in vers:
+        if not part:
+            raise ValueError(f"Unexpected addon version format: {fname!r}")
+        parts.append(int(part) if part.isdigit() else part)
+    return tuple(parts)
 
 
 def existingversions(repodir, addonname):
