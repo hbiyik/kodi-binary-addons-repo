@@ -34,6 +34,10 @@ jobs:
     uses: ./.github/workflows/generate-kodi-repo.yml
     with:
       release_suffix: "-gl-amd64"
+      target_releases: |
+        repos
+        Omega-gl-amd64
+        Piers-gl-amd64
       repo_roots: |
         https://kodi-binary-addons-repo.boogiepop.workers.dev/Omega-gl-amd64:21.0.0:21.90.699
         https://kodi-binary-addons-repo.boogiepop.workers.dev/Piers-gl-amd64:21.90.700:22.99.99
@@ -43,6 +47,10 @@ jobs:
     uses: ./.github/workflows/generate-kodi-repo.yml
     with:
       release_suffix: "-gles-amd64"
+      target_releases: |
+        repos
+        Omega-gles-amd64
+        Piers-gles-amd64
       repo_roots: |
         https://kodi-binary-addons-repo.boogiepop.workers.dev/Omega-gles-amd64:21.0.0:21.90.699
         https://kodi-binary-addons-repo.boogiepop.workers.dev/Piers-gles-amd64:21.90.700:22.99.99

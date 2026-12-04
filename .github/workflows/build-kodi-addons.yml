@@ -144,10 +144,12 @@ jobs:
 
           if ! gh release view "${release_name}" --repo "${REPO_SLUG}" >/dev/null 2>&1; then
             echo "Creating release '${release_name}'..."
-            gh release create "${release_name}" \
+            if ! gh release create "${release_name}" \
               --repo "${REPO_SLUG}" \
               --title "${release_name}" \
-              --notes "Automated build artifacts for ${CONFIG_NAME} (${RENDERER}${RELEASE_SUFFIX})"
+              --notes "Automated build artifacts for ${CONFIG_NAME} (${RENDERER}${RELEASE_SUFFIX})"; then
+              gh release view "${release_name}" --repo "${REPO_SLUG}" >/dev/null 2>&1
+            fi
 
             if [ "${#local_files[@]}" -gt 0 ]; then
               file_paths=()
